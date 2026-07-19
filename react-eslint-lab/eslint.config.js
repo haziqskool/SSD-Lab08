@@ -36,7 +36,6 @@ export default defineConfig([
     rules: {
       'security/detect-eval-with-expression': 'error',
       'security-node/detect-crlf': 'error',
-      
       ...noUnsanitized.configs.recommended.rules,
     },
   },
