@@ -3,6 +3,8 @@ import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import securityPlugin from 'eslint-plugin-security'
+import securityNode from 'eslint-plugin-security-node'
+import noUnsanitized from 'eslint-plugin-no-unsanitized'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
@@ -12,6 +14,8 @@ export default defineConfig([
 
     plugins: {
       security: securityPlugin,
+      'security-node': securityNode,
+      'no-unsanitized': noUnsanitized,
     },
 
     extends: [
@@ -31,6 +35,9 @@ export default defineConfig([
 
     rules: {
       'security/detect-eval-with-expression': 'error',
+      'security-node/detect-crlf': 'error',
+      
+      ...noUnsanitized.configs.recommended.rules,
     },
   },
 ])
